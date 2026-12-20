@@ -186,6 +186,10 @@
   .recs { display: grid; gap: 14px; }
   .rec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 6px; }
   .rec .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .rec.has-img { grid-template-columns: 1fr 96px; column-gap: 16px; }
+  .rec.has-img > :not(.bottle) { grid-column: 1; }
+  .rec .bottle { grid-column: 2; grid-row: 1 / span 3; width: 96px; height: 120px; object-fit: contain; align-self: start; background: var(--blush); border-radius: 12px; padding: 6px; }
+  .rec .buy, .rec .meta { grid-column: 1 / -1 !important; }
   .rec .house { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .rec .num { font-family: var(--serif); font-size: 22px; color: var(--gold-soft); }
   .rec .nm { font-family: var(--serif); font-size: 28px; line-height: 1.1; }
@@ -635,7 +639,9 @@ function renderResult(profile) {
     if (r.sillage) meta.push(r.sillage);
     (Array.isArray(r.accords) ? r.accords : []).forEach(a => meta.push(a));
     const query = (r.house || '') + ' ' + (r.name || '');
-    return '<article class="rec">' +
+    const img = typeof r.imageUrl === 'string' && /^https:\/\//i.test(r.imageUrl) ? r.imageUrl : '';
+    return '<article class="rec' + (img ? ' has-img' : '') + '">' +
+      (img ? '<img class="bottle" src="' + esc(img) + '" alt="' + esc(r.name) + ' bottle" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<div class="top"><span class="house">' + esc(r.house) + '</span><span class="num">0' + (i + 1) + '</span></div>' +
       '<div class="nm">' + esc(r.name) + '</div>' +
       '<p class="why">' + esc(r.reason) + '</p>' +
@@ -849,7 +855,7 @@ if (new URLSearchParams(location.search).get('demo') === '1') {
     scentName: 'Dark Silk', archetype: 'The Quiet Sensualist',
     identity: 'You are drawn to scents that reveal themselves slowly, warm and close rather than loud. Your fragrance should feel like a secret only the people nearest to you get to share.',
     recommendations: [
-      { name: 'Sauvage Elixir', house: 'Dior', reason: 'Spiced and ambery with real depth, made for your evenings out.' },
+      { name: 'Sauvage Elixir', house: 'Dior', reason: 'Spiced and ambery with real depth, made for your evenings out.', rating: '4.4', longevity: 'Long lasting', accords: ['Spicy', 'Amber'] },
       { name: 'By the Fireplace', house: 'Maison Margiela', reason: 'Matches your wood-fire memory: smoky chestnut and soft vanilla.' },
       { name: 'Khamrah', house: 'Lattafa', reason: 'Rich date, cinnamon and praline that punches well above its price.' }
     ],
