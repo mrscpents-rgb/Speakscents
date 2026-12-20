@@ -154,6 +154,10 @@
   .opt .d { color: var(--muted); font-size: 14px; display: block; margin-top: 2px; }
   .opt.selected { border-color: var(--accent); background: #FFFBF3; }
   .opt.selected .ico { background: var(--accent); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip-btn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer; }
+  .chip-btn:hover { border-color: var(--gold-soft); }
+  .chip-btn.on { border-color: var(--accent); background: #FFFBF3; }
   .text-q textarea {
     width: 100%; min-height: 120px; resize: vertical; padding: 16px 18px; border-radius: var(--radius);
     border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: 17px; color: var(--ink);
@@ -249,14 +253,14 @@
         <div>
           <div class="eyebrow"><span class="dot"></span>Free · 6 questions · 60 seconds</div>
           <h1>Find your <em>signature</em> scent.</h1>
-          <p class="lede">Tell us how you live and what you love. We'll give you your scent identity and three honest matches: a designer pick, a niche pick and an affordable alternative.</p>
+          <p class="lede">Tell us what you love, where you'll wear it and what you want to spend. We'll give you your scent identity and three honest matches that fit your budget.</p>
           <div class="hero-cta">
             <button class="btn accent" id="start-btn">Start the quiz <span aria-hidden="true">→</span></button>
             <span class="note">No sign-up needed</span>
           </div>
           <div class="trust">
             <span class="chip">No paid placements</span>
-            <span class="chip">Designer, niche &amp; affordable</span>
+            <span class="chip">Matched to your budget</span>
             <span class="chip">Made by @speakscents</span>
           </div>
         </div>
@@ -266,9 +270,9 @@
           <div class="name">Dark Silk</div>
           <div class="arch">The Quiet Sensualist</div>
           <ol>
-            <li><b>01</b> A designer signature for every day</li>
-            <li><b>02</b> A niche pick that sets you apart</li>
-            <li><b>03</b> An affordable alternative that punches above its price</li>
+            <li><b>01</b> A signature for where you wear it most</li>
+            <li><b>02</b> A pick that sets you apart</li>
+            <li><b>03</b> A great-value alternative within your budget</li>
           </ol>
           <p class="caption">Yours is built from your answers, not trends.</p>
         </div>
@@ -279,7 +283,7 @@
       <div class="wrap">
         <h2>How it works</h2>
         <div class="steps">
-          <div class="step"><div class="n">1</div><h3>Answer 6 quick questions</h3><p>What you usually wear, your lifestyle, a scent memory, something you loved and what never works for you.</p></div>
+          <div class="step"><div class="n">1</div><h3>Answer 6 quick questions</h3><p>What you wear, where you'll wear it, the scents you love and avoid, the feeling you want and your budget.</p></div>
           <div class="step"><div class="n">2</div><h3>Get your scent identity</h3><p>A name for your style, plus three fragrances matched to you, with how to wear them.</p></div>
           <div class="step"><div class="n">3</div><h3>Try before you buy</h3><p>Test on skin, grab a sample, then compare prices at trusted UK shops.</p></div>
         </div>
@@ -380,58 +384,71 @@ function esc(v) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-// ---------- Questions (same as before; icons added) ----------
+// ---------- Questions ----------
+// type: 'single' (tap to move on), 'multi' (pick up to `max`, then Continue),
+//       'favourite' (optional free text with quick-pick chips, shown last).
 const QUESTIONS = [
-  { id: 'style', text: 'Which fragrances do you usually wear?', type: 'options',
-    icons: ['👔', '👗', '🤍', '✨'],
+  { id: 'style', text: 'Which fragrances do you usually wear?', type: 'single',
     options: [
-      'Mostly men\'s — fragrances marketed for men',
-      'Mostly women\'s — fragrances marketed for women',
-      'A mix — I wear both, or mostly unisex',
-      'No preference — show me anything that suits me'
+      { icon: '👔', t: "Mostly men's", d: 'Fragrances marketed for men' },
+      { icon: '👗', t: "Mostly women's", d: 'Fragrances marketed for women' },
+      { icon: '🤍', t: 'A mix', d: 'I wear both, or mostly unisex' },
+      { icon: '✨', t: 'No preference', d: 'Show me anything that suits me' }
     ] },
-  { id: 'lifestyle', text: 'How would you describe your day-to-day life?', type: 'options',
-    icons: ['💼', '🎨', '🌿', '🥂', '🕯️'],
+  { id: 'occasion', text: 'Where will you wear it most?', type: 'single',
     options: [
-      'Corporate & polished — meetings, offices, professional settings',
-      'Creative & expressive — studios, galleries, independent spaces',
-      'Active & outdoors — movement, nature, open air',
-      'Social & evening-led — dinners, events, nights out',
-      'Homebody & intimate — cosy, quiet, personal spaces'
+      { icon: '💼', t: 'Work', d: 'Offices, meetings, close quarters' },
+      { icon: '🥂', t: 'Evenings out', d: 'Dinners, dates, nights out' },
+      { icon: '☕', t: 'Every day', d: 'Errands, weekends, a bit of everything' },
+      { icon: '💍', t: 'Special occasions', d: 'Weddings, events, when it matters' },
+      { icon: '🌿', t: 'Outdoors', d: 'Active days, travel, fresh air' }
     ] },
-  { id: 'memory', text: 'Which scent memory feels most like you?', type: 'options',
-    icons: ['🌧️', '🔥', '🍋', '🍦', '🌊', '🌙'],
+  { id: 'loves', text: 'Which scents draw you in?', type: 'multi', max: 2, help: 'Pick up to two.',
     options: [
-      'Rain on warm skin — petrichor, earthy, alive',
-      'A wood fire on a winter evening — smoky, warm, intimate',
-      'Fresh citrus in the morning sun — zesty, clean, energising',
-      'Warm vanilla and spice — rich, indulgent, comforting',
-      'Sea breeze and clean air — aquatic, fresh, open',
-      'Leather and dark woods at night — deep, mysterious, powerful'
+      { icon: '🍋', t: 'Fresh citrus', d: 'Bergamot, lemon, zesty and bright' },
+      { icon: '🌊', t: 'Clean & aquatic', d: 'Sea air, fresh laundry, crisp' },
+      { icon: '🔥', t: 'Woods & smoke', d: 'Cedar, vetiver, a wood fire' },
+      { icon: '🍦', t: 'Warm vanilla & spice', d: 'Amber, tonka, cinnamon' },
+      { icon: '🌙', t: 'Leather & oud', d: 'Dark, rich, mysterious' },
+      { icon: '🌸', t: 'Florals', d: 'Rose, jasmine, iris' },
+      { icon: '🌱', t: 'Green & earthy', d: 'Fig leaf, tea, rain on soil' }
     ] },
-  { id: 'loved', text: 'Name a fragrance you\'ve worn or smelt and genuinely loved.', type: 'text',
-    help: 'A perfume, a candle, a hotel lobby, someone\'s jumper. Anything counts.',
-    placeholder: 'e.g. Chanel No.5, a hotel candle, my grandmother\'s perfume…' },
-  { id: 'hated', text: 'Which scent has never worked for you?', type: 'options',
-    icons: ['☁️', '🌸', '🪵', '🍊', '🍰', '💧'],
+  { id: 'avoids', text: 'Anything that never works for you?', type: 'multi', max: 6, help: 'Pick any that apply.',
+    exclusive: 'Nothing, I\'m open',
     options: [
-      'Heavy musks — too suffocating, stays too long',
-      'Sharp florals — powdery, synthetic, old-fashioned',
-      'Overpowering woods — smoky, too heavy',
-      'Citrus — too clean, evaporates too fast',
-      'Sweet gourmands — food-like, vanilla-heavy',
-      'Aquatics — too clean, too generic'
+      { icon: '☁️', t: 'Heavy musk', d: 'Too thick, lingers too long' },
+      { icon: '🌸', t: 'Powdery florals', d: 'Old-fashioned, soapy' },
+      { icon: '🍰', t: 'Too sweet', d: 'Sugary, food-like' },
+      { icon: '🪵', t: 'Too smoky', d: 'Heavy woods, incense' },
+      { icon: '💧', t: 'Too fresh', d: 'Generic, gone in an hour' },
+      { icon: '👐', t: 'Nothing, I\'m open', d: 'Surprise me' }
     ] },
-  { id: 'intention', text: 'When you wear fragrance, how do you want people to feel around you?', type: 'options',
-    icons: ['✨', '🤍', '🖤', '🌹', '⚡'],
+  { id: 'vibe', text: 'How do you want people to feel around you?', type: 'single',
     options: [
-      'Intrigued — they notice something but can\'t quite place it',
-      'Comforted — warm, safe, like they\'re at home',
-      'Impressed — this person has exceptional taste',
-      'Attracted — magnetic, sensual, unforgettable',
-      'Energised — fresh, confident, alive'
-    ] }
+      { icon: '✨', t: 'Intrigued', d: 'They notice, but can\'t place it' },
+      { icon: '🤍', t: 'Comforted', d: 'Warm, safe, at home' },
+      { icon: '🖤', t: 'Impressed', d: 'This person has taste' },
+      { icon: '🌹', t: 'Attracted', d: 'Magnetic and unforgettable' },
+      { icon: '⚡', t: 'Energised', d: 'Fresh, confident, alive' }
+    ] },
+  { id: 'budget', text: 'What\'s your budget for a full bottle?', type: 'single',
+    options: [
+      { icon: '💷', t: 'Under £50', d: 'Brilliant value picks' },
+      { icon: '🛍️', t: '£50 to £100', d: 'Designer favourites' },
+      { icon: '💎', t: '£100 to £200', d: 'Premium and niche' },
+      { icon: '👑', t: 'Treat myself', d: 'Luxury, no limits' },
+      { icon: '🔀', t: 'Show me a mix', d: 'Something at every price' }
+    ] },
+  { id: 'favourite', text: 'Already have a favourite?', type: 'favourite', optional: true,
+    help: 'Optional. Tap one or type your own, and we\'ll avoid suggesting what you already wear.',
+    chips: {
+      men: ['Dior Sauvage', 'Bleu de Chanel', 'Creed Aventus', 'Acqua di Giò', 'YSL Y', 'Lattafa Khamrah', 'Baccarat Rouge 540'],
+      women: ['YSL Libre', 'Black Opium', 'Carolina Herrera Good Girl', 'Dolce & Gabbana Light Blue', 'Lancôme La Vie Est Belle', 'Baccarat Rouge 540', 'Lattafa Khamrah'],
+      mix: ['Dior Sauvage', 'Bleu de Chanel', 'YSL Libre', 'Baccarat Rouge 540', 'Lattafa Khamrah', 'Black Opium', 'Creed Aventus', 'Le Labo Santal 33']
+    },
+    placeholder: 'e.g. a perfume, a candle, a hotel lobby…' }
 ];
+const CORE_COUNT = QUESTIONS.filter(q => !q.optional).length;
 
 let currentQ = 0;
 let answers = {};
@@ -457,59 +474,92 @@ function startQuiz() {
   renderQuestion();
 }
 
-function splitOption(opt) {
-  const i = opt.indexOf(' — ');
-  return i === -1 ? { t: opt, d: '' } : { t: opt.slice(0, i), d: opt.slice(i + 3) };
+function optionButton(o, i, selected) {
+  return '<button type="button" role="listitem" class="opt' + (selected ? ' selected' : '') + '" data-i="' + i + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+    '<span class="ico" aria-hidden="true">' + o.icon + '</span>' +
+    '<span><span class="t">' + esc(o.t) + '</span>' + (o.d ? '<span class="d">' + esc(o.d) + '</span>' : '') + '</span>' +
+    '</button>';
+}
+
+function favouriteChips(q) {
+  if (answers.style === "Mostly men's") return q.chips.men;
+  if (answers.style === "Mostly women's") return q.chips.women;
+  return q.chips.mix;
 }
 
 function renderQuestion() {
   const q = QUESTIONS[currentQ];
-  document.getElementById('q-count').textContent = 'Question ' + (currentQ + 1) + ' of ' + QUESTIONS.length;
-  document.getElementById('q-bar').style.width = ((currentQ + 1) / QUESTIONS.length * 100) + '%';
+  const countEl = document.getElementById('q-count');
+  countEl.textContent = q.optional ? 'Optional · last one' : 'Question ' + (currentQ + 1) + ' of ' + CORE_COUNT;
+  document.getElementById('q-bar').style.width = (q.optional ? 100 : ((currentQ + 1) / CORE_COUNT * 100)) + '%';
   const back = document.getElementById('back-btn');
-  back.hidden = false;
   back.textContent = '';
   back.insertAdjacentHTML('beforeend', '<span aria-hidden="true">←</span> ' + (currentQ === 0 ? 'Home' : 'Back'));
 
   const wrap = document.getElementById('q-wrap');
   let html = '<h2 class="q-title">' + esc(q.text) + '</h2>';
 
-  if (q.type === 'options') {
-    html += '<p class="q-help">Tap the one that fits best.</p><div class="options" role="list">';
-    q.options.forEach((opt, i) => {
-      const p = splitOption(opt);
-      const sel = answers[q.id] === opt ? ' selected' : '';
-      html += '<button type="button" role="listitem" class="opt' + sel + '" data-i="' + i + '">' +
-        '<span class="ico" aria-hidden="true">' + (q.icons ? q.icons[i] : '•') + '</span>' +
-        '<span><span class="t">' + esc(p.t) + '</span>' + (p.d ? '<span class="d">' + esc(p.d) + '</span>' : '') + '</span>' +
-        '</button>';
-    });
-    html += '</div>';
+  if (q.type === 'single') {
+    html += '<p class="q-help">Tap the one that fits best.</p><div class="options" role="list">' +
+      q.options.map((o, i) => optionButton(o, i, answers[q.id] === o.t)).join('') + '</div>';
     wrap.innerHTML = html;
-    wrap.querySelectorAll('.opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        wrap.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
-        btn.classList.add('selected');
-        answers[q.id] = q.options[Number(btn.dataset.i)];
-        // Short pause so the tap registers visually, then move on.
-        setTimeout(nextQuestion, 260);
-      });
-    });
-  } else {
-    html += '<p class="q-help">' + esc(q.help || '') + '</p>' +
-      '<div class="text-q"><label class="sr" for="text-answer">Your answer</label>' +
-      '<textarea id="text-answer" maxlength="200" placeholder="' + esc(q.placeholder) + '">' + esc(answers[q.id] && answers[q.id] !== 'Not sure' ? answers[q.id] : '') + '</textarea></div>' +
-      '<div class="text-actions"><button class="btn accent block" id="text-next" disabled>Continue</button>' +
-      '<button class="link-btn" id="text-skip" type="button">Not sure, skip this one</button></div>';
-    wrap.innerHTML = html;
-    const ta = document.getElementById('text-answer');
-    const next = document.getElementById('text-next');
-    const update = () => { next.disabled = ta.value.trim().length < 3; };
-    ta.addEventListener('input', update);
-    update();
-    next.addEventListener('click', () => { answers[q.id] = ta.value.trim(); nextQuestion(); });
-    document.getElementById('text-skip').addEventListener('click', () => { answers[q.id] = 'Not sure'; nextQuestion(); });
+    wrap.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+      wrap.querySelectorAll('.opt').forEach(o => { o.classList.remove('selected'); o.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('selected'); btn.setAttribute('aria-pressed', 'true');
+      answers[q.id] = q.options[Number(btn.dataset.i)].t;
+      setTimeout(nextQuestion, 260);
+    }));
+    return;
   }
+
+  if (q.type === 'multi') {
+    const chosen = Array.isArray(answers[q.id]) ? answers[q.id].slice() : [];
+    html += '<p class="q-help" id="multi-help">' + esc(q.help) + '</p><div class="options" role="list">' +
+      q.options.map((o, i) => optionButton(o, i, chosen.includes(o.t))).join('') + '</div>' +
+      '<div class="text-actions"><button class="btn accent block" id="multi-next">Continue</button></div>';
+    wrap.innerHTML = html;
+    const next = document.getElementById('multi-next');
+    const sync = () => {
+      wrap.querySelectorAll('.opt').forEach(b => {
+        const on = chosen.includes(q.options[Number(b.dataset.i)].t);
+        b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      next.disabled = chosen.length === 0;
+      answers[q.id] = chosen.slice();
+    };
+    wrap.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+      const t = q.options[Number(btn.dataset.i)].t;
+      const at = chosen.indexOf(t);
+      if (at > -1) chosen.splice(at, 1);
+      else if (q.exclusive && t === q.exclusive) { chosen.length = 0; chosen.push(t); }
+      else {
+        if (q.exclusive) { const x = chosen.indexOf(q.exclusive); if (x > -1) chosen.splice(x, 1); }
+        if (chosen.length >= q.max) chosen.shift(); // keep the newest picks
+        chosen.push(t);
+      }
+      sync();
+    }));
+    next.addEventListener('click', () => { if (chosen.length) nextQuestion(); });
+    sync();
+    return;
+  }
+
+  // favourite (optional)
+  const current = answers[q.id] && answers[q.id] !== 'None given' ? answers[q.id] : '';
+  html += '<p class="q-help">' + esc(q.help) + '</p>' +
+    '<div class="chips" role="list">' + favouriteChips(q).map(c => '<button type="button" role="listitem" class="chip-btn" data-v="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' +
+    '<div class="text-q"><label class="sr" for="text-answer">Your favourite</label>' +
+    '<textarea id="text-answer" maxlength="200" placeholder="' + esc(q.placeholder) + '">' + esc(current) + '</textarea></div>' +
+    '<div class="text-actions"><button class="btn accent block" id="text-next">See my results</button>' +
+    '<button class="link-btn" id="text-skip" type="button">Skip and see my results</button></div>';
+  wrap.innerHTML = html;
+  const ta = document.getElementById('text-answer');
+  const syncChips = () => wrap.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('on', ta.value.trim() === b.dataset.v));
+  wrap.querySelectorAll('.chip-btn').forEach(b => b.addEventListener('click', () => { ta.value = b.dataset.v; syncChips(); }));
+  ta.addEventListener('input', syncChips);
+  syncChips();
+  document.getElementById('text-next').addEventListener('click', () => { answers[q.id] = ta.value.trim() || 'None given'; nextQuestion(); });
+  document.getElementById('text-skip').addEventListener('click', () => { answers[q.id] = 'None given'; nextQuestion(); });
 }
 
 function nextQuestion() {
@@ -522,7 +572,9 @@ function prevQuestion() {
   renderQuestion();
 }
 
-// ---------- AI profile (unchanged request to the SpeakScents API) ----------
+const list = v => Array.isArray(v) ? v.join(', ') : (v || '');
+
+// ---------- AI profile (same SpeakScents API) ----------
 function animateLoading() {
   [1, 2, 3, 4].forEach((n, i) => {
     const el = document.getElementById('ld-' + n);
@@ -544,22 +596,28 @@ CRITICAL ACCURACY RULES — you must follow these precisely:
 - For Arabian fragrances, only recommend well-known houses such as Lattafa, Armaf, Rasasi, Al Haramain, Swiss Arabian, Ajmal, or Fragrance World.
 - Always verify: the fragrance name and the house name are correctly paired before including them.
 
-Your 3 recommendations should be a thoughtful mix. Consider including:
-- 1 well-known designer fragrance (e.g. Dior, Chanel, YSL, Tom Ford, Versace)
-- 1 niche or luxury house fragrance (e.g. Creed, Maison Margiela, Initio, Xerjoff, Amouage)
-- 1 Arabian/Middle Eastern fragrance OR an affordable clone alternative (e.g. Lattafa, Armaf, Rasasi, Al Haramain, Fragrance World) that delivers exceptional quality at a fraction of the price
-
-Always prioritise what genuinely suits the customer's profile over category. Never recommend fragrances they already own.
+Match the recommendations to their budget for a full bottle (typical UK retail price):
+- "Under £50": all three should normally be under £50. Affordable designer, Arabian/Middle Eastern houses (e.g. Lattafa, Armaf, Rasasi, Al Haramain) and quality clone alternatives are ideal.
+- "£50 to £100": mainly designer fragrances in this range; one excellent affordable pick is welcome.
+- "£100 to £200": premium designer and niche fragrances in this range.
+- "Treat myself": niche and luxury houses are welcome (e.g. Creed, Maison Francis Kurkdjian, Xerjoff, Initio, Amouage).
+- "Show me a mix": one designer, one niche or luxury, and one affordable option under £50.
+Never exceed their budget unless they chose "Treat myself" or "Show me a mix".
 
 Respect the style they usually wear: if mostly men's, recommend fragrances marketed for men or unisex; if mostly women's, recommend fragrances marketed for women or unisex; if a mix or no preference, choose freely from any category.
 
+Always prioritise what genuinely suits them. Lean towards the scent families they are drawn to, avoid anything they said never works for them, and pick a strength and style that suits where they will wear it most. Never recommend their stated favourite or something nearly identical to it.
+
 Customer Profile:
 - Fragrances they usually wear: ${answers.style}
-- Lifestyle: ${answers.lifestyle}
-- Scent memory that resonates with them: ${answers.memory}
-- A fragrance they loved: ${answers.loved}
-- Scent profile they dislike: ${answers.hated}
-- How they want to make others feel: ${answers.intention}
+- Where they will wear it most: ${answers.occasion}
+- Scent families they are drawn to: ${list(answers.loves)}
+- Scents that never work for them: ${list(answers.avoids)}
+- How they want people to feel around them: ${answers.vibe}
+- Budget for a full bottle: ${answers.budget}
+- A current favourite (optional): ${answers.favourite || 'None given'}
+
+Each recommendation's "reason" should reference their answers in a natural way, for example "Because you're drawn to woods and smoke...".
 
 Respond ONLY with a valid JSON object in exactly this format, no markdown, no extra text:
 {
