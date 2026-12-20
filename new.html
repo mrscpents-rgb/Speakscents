@@ -403,7 +403,7 @@ const QUESTIONS = [
       { icon: '💍', t: 'Special occasions', d: 'Weddings, events, when it matters' },
       { icon: '🌿', t: 'Outdoors', d: 'Active days, travel, fresh air' }
     ] },
-  { id: 'loves', text: 'Which scents draw you in?', type: 'multi', max: 2, help: 'Pick up to two.',
+  { id: 'loves', text: 'Which scents draw you in?', type: 'multi', max: 2, help: 'Pick your top two.',
     options: [
       { icon: '🍋', t: 'Fresh citrus', d: 'Bergamot, lemon, zesty and bright' },
       { icon: '🌊', t: 'Clean & aquatic', d: 'Sea air, fresh laundry, crisp' },
@@ -413,8 +413,7 @@ const QUESTIONS = [
       { icon: '🌸', t: 'Florals', d: 'Rose, jasmine, iris' },
       { icon: '🌱', t: 'Green & earthy', d: 'Fig leaf, tea, rain on soil' }
     ] },
-  { id: 'avoids', text: 'Anything that never works for you?', type: 'multi', max: 6, help: 'Pick any that apply.',
-    exclusive: 'Nothing, I\'m open',
+  { id: 'avoids', text: 'Which one never works for you?', type: 'single',
     options: [
       { icon: '☁️', t: 'Heavy musk', d: 'Too thick, lingers too long' },
       { icon: '🌸', t: 'Powdery florals', d: 'Old-fashioned, soapy' },
@@ -516,7 +515,7 @@ function renderQuestion() {
     const chosen = Array.isArray(answers[q.id]) ? answers[q.id].slice() : [];
     html += '<p class="q-help" id="multi-help">' + esc(q.help) + '</p><div class="options" role="list">' +
       q.options.map((o, i) => optionButton(o, i, chosen.includes(o.t))).join('') + '</div>' +
-      '<div class="text-actions"><button class="btn accent block" id="multi-next">Continue</button></div>';
+      '<div class="text-actions"><button class="link-btn" id="multi-next" type="button" hidden>Just this one →</button></div>';
     wrap.innerHTML = html;
     const next = document.getElementById('multi-next');
     const sync = () => {
@@ -524,9 +523,10 @@ function renderQuestion() {
         const on = chosen.includes(q.options[Number(b.dataset.i)].t);
         b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      next.disabled = chosen.length === 0;
+      next.hidden = chosen.length !== 1;
       answers[q.id] = chosen.slice();
     };
+    let advancing = false;
     wrap.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
       const t = q.options[Number(btn.dataset.i)].t;
       const at = chosen.indexOf(t);
@@ -538,6 +538,11 @@ function renderQuestion() {
         chosen.push(t);
       }
       sync();
+      // Move on automatically once they've picked the maximum.
+      if (chosen.length === q.max && !advancing) {
+        advancing = true;
+        setTimeout(() => { if (QUESTIONS[currentQ] === q) nextQuestion(); }, 380);
+      }
     }));
     next.addEventListener('click', () => { if (chosen.length) nextQuestion(); });
     sync();
