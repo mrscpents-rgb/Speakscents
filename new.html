@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SpeakScents · Find your signature scent in 60 seconds</title>
+<meta name="description" content="A free, 5-question scent quiz from @speakscents. Get your scent identity and three honest fragrance matches: designer, niche and affordable. No paid placements.">
+<meta name="theme-color" content="#FAF7F2">
+<!-- Preview page: keep out of search results until it replaces the home page -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpeakScents">
+<meta property="og:title" content="Find your signature scent in 60 seconds">
+<meta property="og:description" content="Free 5-question scent quiz. Three honest fragrance matches, no paid placements.">
+<meta property="og:url" content="https://speakscents.co.uk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>if (window.emailjs) emailjs.init('G4wwNY5Ay-z7lOEYC');</script>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --ink: #1F1B16;
+    --muted: #6B635A;
+    --line: #E8E1D6;
+    --accent: #8A6A2F;
+    --accent-ink: #FFFFFF;
+    --gold-soft: #D9C08A;
+    --blush: #F3ECE2;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(31,27,22,.04), 0 8px 24px rgba(31,27,22,.06);
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; border-radius: 8px; }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 600px; margin: 0 auto; }
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250,247,242,.88);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .wordmark { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: .01em; color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--accent); }
+  nav.top { display: flex; gap: 22px; align-items: center; }
+  nav.top a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav.top a.handle { color: var(--muted); font-weight: 400; }
+  @media (max-width: 420px) { nav.top a.handle { display: none; } }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 28px; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn:hover { background: #000; }
+  .btn:active { transform: scale(.98); }
+  .btn.block { width: 100%; }
+  .btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.accent:hover { background: #75592A; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .btn[disabled] { opacity: .35; cursor: not-allowed; }
+  .link-btn { background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; padding: 10px 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Intro ---------- */
+  .hero { display: grid; gap: 40px; padding: 48px 0 32px; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr .9fr; padding: 80px 0 56px; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-soft); }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 9vw, 72px); line-height: 1.02; letter-spacing: -.01em; margin-bottom: 18px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 34em; margin-bottom: 28px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-cta .note { font-size: 14px; color: var(--muted); }
+  .trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { font-size: 13px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+
+  .sample {
+    background: linear-gradient(160deg, #FFFFFF 0%, var(--blush) 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .sample::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(217,192,138,.45), transparent 70%); }
+  .sample .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .sample .name { font-family: var(--serif); font-size: 40px; line-height: 1.05; margin: 10px 0 4px; }
+  .sample .arch { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); margin-bottom: 18px; }
+  .sample ol { list-style: none; display: grid; gap: 10px; }
+  .sample li { display: flex; gap: 12px; align-items: baseline; background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .sample li b { font-family: var(--serif); font-size: 18px; color: var(--accent); }
+  .sample .caption { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  section.block { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 6vw, 40px); line-height: 1.1; margin-bottom: 20px; }
+  .steps { display: grid; gap: 14px; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .step .n { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1; }
+  .step h3 { font-size: 17px; margin: 10px 0 6px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  .promise { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; }
+  .promise p { color: var(--muted); }
+  .promise strong { color: var(--ink); }
+
+  /* ---------- Quiz ---------- */
+  .quiz { padding-top: 28px; padding-bottom: 56px; }
+  .quiz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; min-height: 44px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; padding: 10px 0; }
+  .back[hidden] { visibility: hidden; display: inline-flex; }
+  .count { font-size: 14px; color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 32px; }
+  .bar > i { display: block; height: 100%; width: 20%; background: var(--accent); border-radius: 999px; transition: width .35s ease; }
+  .q-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 7vw, 40px); line-height: 1.12; margin-bottom: 8px; }
+  .q-help { color: var(--muted); margin-bottom: 22px; }
+  .options { display: grid; gap: 12px; }
+  .opt {
+    display: flex; gap: 14px; align-items: center; text-align: left; width: 100%;
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; min-height: 72px; cursor: pointer; color: var(--ink);
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt:hover { border-color: var(--gold-soft); }
+  .opt:active { transform: scale(.99); }
+  .opt .ico { flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--blush); display: grid; place-items: center; font-size: 22px; }
+  .opt .t { font-weight: 600; font-size: 16px; display: block; }
+  .opt .d { color: var(--muted); font-size: 14px; display: block; margin-top: 2px; }
+  .opt.selected { border-color: var(--accent); background: #FFFBF3; }
+  .opt.selected .ico { background: var(--accent); color: #fff; }
+  .text-q textarea {
+    width: 100%; min-height: 120px; resize: vertical; padding: 16px 18px; border-radius: var(--radius);
+    border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: 17px; color: var(--ink);
+  }
+  .text-q textarea:focus { outline: none; border-color: var(--accent); }
+  .text-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; align-items: center; }
+
+  /* ---------- Loading ---------- */
+  .loading { padding-top: 96px; padding-bottom: 96px; text-align: center; }
+  .orb { width: 88px; height: 88px; margin: 0 auto 28px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--gold-soft) 55%, var(--accent)); animation: breathe 2.4s ease-in-out infinite; box-shadow: 0 10px 40px rgba(138,106,47,.25); }
+  @keyframes breathe { 50% { transform: scale(1.08); } }
+  .loading h2 { margin-bottom: 8px; }
+  .loading ul { list-style: none; display: inline-grid; gap: 10px; text-align: left; margin-top: 18px; }
+  .loading li { color: var(--muted); opacity: .25; transition: opacity .4s ease; }
+  .loading li.on { opacity: 1; color: var(--ink); }
+  .loading li::before { content: "✓"; color: var(--accent); margin-right: 10px; font-weight: 600; }
+
+  /* ---------- Result ---------- */
+  .result { padding-top: 28px; padding-bottom: 64px; }
+  .identity {
+    background: linear-gradient(165deg, #FFFFFF 0%, var(--blush) 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 30px 24px; box-shadow: var(--shadow); text-align: center;
+  }
+  .identity .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .identity .name { font-family: var(--serif); font-size: clamp(44px, 11vw, 64px); line-height: 1; margin: 12px 0 6px; }
+  .identity .arch { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent); margin-bottom: 16px; }
+  .identity p { color: var(--muted); max-width: 32em; margin: 0 auto 22px; }
+  .identity .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sec-label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 36px 0 14px; }
+  .recs { display: grid; gap: 14px; }
+  .rec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 6px; }
+  .rec .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .rec .house { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .rec .num { font-family: var(--serif); font-size: 22px; color: var(--gold-soft); }
+  .rec .nm { font-family: var(--serif); font-size: 28px; line-height: 1.1; }
+  .rec .why { color: var(--muted); }
+  .rec .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .rec .meta span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--blush); color: var(--ink); }
+  .rec .buy { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .rec .buy .btn { min-height: 48px; font-size: 15px; padding: 0 20px; }
+  .disclose { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .tip { background: #FFFBF3; border: 1px solid #EFE2C4; border-radius: var(--radius); padding: 20px 22px; }
+  .tip h3 { font-family: var(--serif); font-size: 22px; font-weight: 500; margin-bottom: 6px; }
+  .tip p { color: var(--ink); }
+  .tip + .tip { margin-top: 12px; }
+  .shops { display: grid; gap: 10px; }
+  @media (min-width: 560px) { .shops { grid-template-columns: 1fr 1fr; } }
+  .shop { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; min-height: 56px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 500; }
+  .shop:hover { border-color: var(--accent); }
+  .shop small { color: var(--accent); font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+  .card p { color: var(--muted); margin-bottom: 14px; }
+  .field { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-size: 16px; color: var(--ink); margin-bottom: 10px; }
+  .field:focus { outline: none; border-color: var(--accent); }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .done-msg { color: var(--accent); font-weight: 600; margin-top: 8px; }
+  .end-actions { display: grid; gap: 10px; margin-top: 28px; }
+
+  /* ---------- Bits ---------- */
+  .error { display: none; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; margin: 0 auto; background: #FFF1EE; color: #8C2F1E; border: 1px solid #F2C9BF; border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer.site a { color: var(--muted); }
+  .cookie { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); font-size: 14px; color: var(--muted); }
+  .cookie .btn { min-height: 44px; margin-top: 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Speak<span>Scents</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="#" id="nav-quiz">Scent quiz</a>
+      <a href="/shop.html">Shop</a>
+      <a class="handle" href="https://www.instagram.com/speakscents" target="_blank" rel="noopener">@speakscents</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ INTRO ============ -->
+  <div class="screen active" id="screen-intro">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Free · 5 questions · 60 seconds</div>
+          <h1>Find your <em>signature</em> scent.</h1>
+          <p class="lede">Tell us how you live and what you love. We'll give you your scent identity and three honest matches: a designer pick, a niche pick and an affordable alternative.</p>
+          <div class="hero-cta">
+            <button class="btn accent" id="start-btn">Start the quiz <span aria-hidden="true">→</span></button>
+            <span class="note">No sign-up needed</span>
+          </div>
+          <div class="trust">
+            <span class="chip">No paid placements</span>
+            <span class="chip">Designer, niche &amp; affordable</span>
+            <span class="chip">Made by @speakscents</span>
+          </div>
+        </div>
+
+        <div class="sample" aria-label="Example result">
+          <div class="tag">Example result</div>
+          <div class="name">Dark Silk</div>
+          <div class="arch">The Quiet Sensualist</div>
+          <ol>
+            <li><b>01</b> A designer signature for every day</li>
+            <li><b>02</b> A niche pick that sets you apart</li>
+            <li><b>03</b> An affordable alternative that punches above its price</li>
+          </ol>
+          <p class="caption">Yours is built from your answers, not trends.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Answer 5 quick questions</h3><p>Your lifestyle, a scent memory, something you loved and what never works for you.</p></div>
+          <div class="step"><div class="n">2</div><h3>Get your scent identity</h3><p>A name for your style, plus three fragrances matched to you, with how to wear them.</p></div>
+          <div class="step"><div class="n">3</div><h3>Try before you buy</h3><p>Test on skin, grab a sample, then compare prices at trusted UK shops.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap narrow">
+        <h2>The honest bit</h2>
+        <div class="promise">
+          <p><strong>Nobody pays to be recommended here.</strong> Your matches are chosen from your answers first. Shop links are only added afterwards.</p>
+          <p>Some shop links are affiliate links, so we may earn a small commission if you buy, at no extra cost to you. It never changes what we recommend.</p>
+          <p>And please test first. Fragrance changes on every skin, and we'd rather you love one bottle than own three you don't.</p>
+        </div>
+        <div style="margin-top:22px"><button class="btn accent block" id="start-btn-2">Find my scent <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <div class="screen" id="screen-quiz">
+    <div class="wrap narrow quiz">
+      <div class="quiz-top">
+        <button class="back" id="back-btn" type="button"><span aria-hidden="true">←</span> Back</button>
+        <span class="count" id="q-count" aria-live="polite">Question 1 of 5</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="q-bar"></i></div>
+      <div id="q-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ============ LOADING ============ -->
+  <div class="screen" id="screen-loading">
+    <div class="wrap narrow loading" aria-live="polite">
+      <div class="orb" aria-hidden="true"></div>
+      <h2>Composing your profile</h2>
+      <p style="color:var(--muted)">This takes about 10 seconds.</p>
+      <ul>
+        <li id="ld-1">Reading your answers</li>
+        <li id="ld-2">Mapping your scent preferences</li>
+        <li id="ld-3">Choosing your three matches</li>
+        <li id="ld-4">Writing your scent identity</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="screen" id="screen-result">
+    <div class="wrap narrow result" id="result"></div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© SpeakScents · Honest fragrance, no hype</span>
+    <nav aria-label="Footer">
+      <a href="/shop.html">Shop</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://www.instagram.com/speakscents" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@speakscents" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="error" id="error" role="alert"></div>
+
+<div class="cookie" id="cookie">
+  We use your browser's local storage to remember your quiz, and no advertising cookies. See our <a href="/privacy.html">Privacy Policy</a>.
+  <button class="btn block" id="cookie-ok">OK</button>
+</div>
+
+<script>
+// ---------- Affiliate links (Awin) ----------
+// Publisher 2881057. Escentual advertiser 2991.
+const AWIN_PUBLISHER = '2881057';
+const AWIN_ESCENTUAL = '2991';
+function awinLink(advertiserId, destination, clickref) {
+  return 'https://www.awin1.com/cread.php?awinmid=' + advertiserId +
+    '&awinaffid=' + AWIN_PUBLISHER +
+    (clickref ? '&clickref=' + encodeURIComponent(clickref) : '') +
+    '&ued=' + encodeURIComponent(destination);
+}
+function escentualSearchLink(query) {
+  const q = encodeURIComponent(String(query || '').trim()).replace(/%20/g, '+');
+  return awinLink(AWIN_ESCENTUAL, 'https://www.escentual.com/search?q=' + q, 'profile-rec');
+}
+const SHOPS = [
+  { name: 'Escentual', url: awinLink(AWIN_ESCENTUAL, 'https://www.escentual.com', 'profile-shopbox'), affiliate: true },
+  { name: 'Allbeauty', url: 'https://www.allbeauty.com', affiliate: false },
+  { name: 'Notino', url: 'https://www.notino.co.uk', affiliate: false },
+  { name: 'Edulge', url: 'https://www.edulge.com', affiliate: false },
+];
+
+// ---------- Safety: AI output is text, never HTML ----------
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ---------- Questions (same as before; icons added) ----------
+const QUESTIONS = [
+  { id: 'lifestyle', text: 'How would you describe your day-to-day life?', type: 'options',
+    icons: ['💼', '🎨', '🌿', '🥂', '🕯️'],
+    options: [
+      'Corporate & polished — meetings, offices, professional settings',
+      'Creative & expressive — studios, galleries, independent spaces',
+      'Active & outdoors — movement, nature, open air',
+      'Social & evening-led — dinners, events, nights out',
+      'Homebody & intimate — cosy, quiet, personal spaces'
+    ] },
+  { id: 'memory', text: 'Which scent memory feels most like you?', type: 'options',
+    icons: ['🌧️', '🔥', '🍋', '🍦', '🌊', '🌙'],
+    options: [
+      'Rain on warm skin — petrichor, earthy, alive',
+      'A wood fire on a winter evening — smoky, warm, intimate',
+      'Fresh citrus in the morning sun — zesty, clean, energising',
+      'Warm vanilla and spice — rich, indulgent, comforting',
+      'Sea breeze and clean air — aquatic, fresh, open',
+      'Leather and dark woods at night — deep, mysterious, powerful'
+    ] },
+  { id: 'loved', text: 'Name a fragrance you\'ve worn or smelt and genuinely loved.', type: 'text',
+    help: 'A perfume, a candle, a hotel lobby, someone\'s jumper. Anything counts.',
+    placeholder: 'e.g. Chanel No.5, a hotel candle, my grandmother\'s perfume…' },
+  { id: 'hated', text: 'Which scent has never worked for you?', type: 'options',
+    icons: ['☁️', '🌸', '🪵', '🍊', '🍰', '💧'],
+    options: [
+      'Heavy musks — too suffocating, stays too long',
+      'Sharp florals — powdery, synthetic, old-fashioned',
+      'Overpowering woods — smoky, too heavy',
+      'Citrus — too clean, evaporates too fast',
+      'Sweet gourmands — food-like, vanilla-heavy',
+      'Aquatics — too clean, too generic'
+    ] },
+  { id: 'intention', text: 'When you wear fragrance, how do you want people to feel around you?', type: 'options',
+    icons: ['✨', '🤍', '🖤', '🌹', '⚡'],
+    options: [
+      'Intrigued — they notice something but can\'t quite place it',
+      'Comforted — warm, safe, like they\'re at home',
+      'Impressed — this person has exceptional taste',
+      'Attracted — magnetic, sensual, unforgettable',
+      'Energised — fresh, confident, alive'
+    ] }
+];
+
+let currentQ = 0;
+let answers = {};
+
+// ---------- Screens ----------
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0 });
+}
+function showError(msg) {
+  const box = document.getElementById('error');
+  box.textContent = msg;
+  box.style.display = 'block';
+  setTimeout(() => { box.style.display = 'none'; }, 6000);
+}
+
+// ---------- Quiz ----------
+function startQuiz() {
+  currentQ = 0;
+  answers = {};
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function splitOption(opt) {
+  const i = opt.indexOf(' — ');
+  return i === -1 ? { t: opt, d: '' } : { t: opt.slice(0, i), d: opt.slice(i + 3) };
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById('q-count').textContent = 'Question ' + (currentQ + 1) + ' of ' + QUESTIONS.length;
+  document.getElementById('q-bar').style.width = ((currentQ + 1) / QUESTIONS.length * 100) + '%';
+  const back = document.getElementById('back-btn');
+  back.hidden = false;
+  back.textContent = '';
+  back.insertAdjacentHTML('beforeend', '<span aria-hidden="true">←</span> ' + (currentQ === 0 ? 'Home' : 'Back'));
+
+  const wrap = document.getElementById('q-wrap');
+  let html = '<h2 class="q-title">' + esc(q.text) + '</h2>';
+
+  if (q.type === 'options') {
+    html += '<p class="q-help">Tap the one that fits best.</p><div class="options" role="list">';
+    q.options.forEach((opt, i) => {
+      const p = splitOption(opt);
+      const sel = answers[q.id] === opt ? ' selected' : '';
+      html += '<button type="button" role="listitem" class="opt' + sel + '" data-i="' + i + '">' +
+        '<span class="ico" aria-hidden="true">' + (q.icons ? q.icons[i] : '•') + '</span>' +
+        '<span><span class="t">' + esc(p.t) + '</span>' + (p.d ? '<span class="d">' + esc(p.d) + '</span>' : '') + '</span>' +
+        '</button>';
+    });
+    html += '</div>';
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wrap.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[q.id] = q.options[Number(btn.dataset.i)];
+        // Short pause so the tap registers visually, then move on.
+        setTimeout(nextQuestion, 260);
+      });
+    });
+  } else {
+    html += '<p class="q-help">' + esc(q.help || '') + '</p>' +
+      '<div class="text-q"><label class="sr" for="text-answer">Your answer</label>' +
+      '<textarea id="text-answer" maxlength="200" placeholder="' + esc(q.placeholder) + '">' + esc(answers[q.id] && answers[q.id] !== 'Not sure' ? answers[q.id] : '') + '</textarea></div>' +
+      '<div class="text-actions"><button class="btn accent block" id="text-next" disabled>Continue</button>' +
+      '<button class="link-btn" id="text-skip" type="button">Not sure, skip this one</button></div>';
+    wrap.innerHTML = html;
+    const ta = document.getElementById('text-answer');
+    const next = document.getElementById('text-next');
+    const update = () => { next.disabled = ta.value.trim().length < 3; };
+    ta.addEventListener('input', update);
+    update();
+    next.addEventListener('click', () => { answers[q.id] = ta.value.trim(); nextQuestion(); });
+    document.getElementById('text-skip').addEventListener('click', () => { answers[q.id] = 'Not sure'; nextQuestion(); });
+  }
+}
+
+function nextQuestion() {
+  if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
+  else generateProfile();
+}
+function prevQuestion() {
+  if (currentQ === 0) { showScreen('screen-intro'); return; }
+  currentQ--;
+  renderQuestion();
+}
+
+// ---------- AI profile (unchanged request to the SpeakScents API) ----------
+function animateLoading() {
+  [1, 2, 3, 4].forEach((n, i) => {
+    const el = document.getElementById('ld-' + n);
+    el.classList.remove('on');
+    setTimeout(() => el.classList.add('on'), 500 + i * 1400);
+  });
+}
+
+async function generateProfile() {
+  showScreen('screen-loading');
+  animateLoading();
+
+  const prompt = `You are an expert perfume consultant with deep knowledge across all fragrance categories — designer, niche, Arabian/Middle Eastern, and affordable clone alternatives. Based on the following customer profile, create a personalised Scent Profile. Be specific, elegant, and personal.
+
+CRITICAL ACCURACY RULES — you must follow these precisely:
+- Double-check every fragrance house attribution before recommending. Common errors to avoid: Vetiver Extraordinaire is by Frederic Malle NOT Creed. Portrait of a Lady is by Frederic Malle NOT others. Baccarat Rouge 540 is by Maison Francis Kurkdjian NOT Baccarat. Oud Wood is by Tom Ford NOT others.
+- Only recommend fragrances you are 100% certain about the correct house/brand. If unsure, choose a different fragrance.
+- Only recommend currently available fragrances that are not discontinued.
+- For Arabian fragrances, only recommend well-known houses such as Lattafa, Armaf, Rasasi, Al Haramain, Swiss Arabian, Ajmal, or Fragrance World.
+- Always verify: the fragrance name and the house name are correctly paired before including them.
+
+Your 3 recommendations should be a thoughtful mix. Consider including:
+- 1 well-known designer fragrance (e.g. Dior, Chanel, YSL, Tom Ford, Versace)
+- 1 niche or luxury house fragrance (e.g. Creed, Maison Margiela, Initio, Xerjoff, Amouage)
+- 1 Arabian/Middle Eastern fragrance OR an affordable clone alternative (e.g. Lattafa, Armaf, Rasasi, Al Haramain, Fragrance World) that delivers exceptional quality at a fraction of the price
+
+Always prioritise what genuinely suits the customer's profile over category. Never recommend fragrances they already own.
+
+Customer Profile:
+- Lifestyle: ${answers.lifestyle}
+- Scent memory that resonates with them: ${answers.memory}
+- A fragrance they loved: ${answers.loved}
+- Scent profile they dislike: ${answers.hated}
+- How they want to make others feel: ${answers.intention}
+
+Respond ONLY with a valid JSON object in exactly this format, no markdown, no extra text:
+{
+  "scentName": "A poetic 2-3 word name for their scent identity (e.g. 'Dark Silk', 'Morning Solitude')",
+  "archetype": "Their scent archetype in 3-5 words (e.g. 'The Quiet Sensualist')",
+  "identity": "Two sentences describing their scent identity in an elegant, personal, second-person voice. Reference their specific answers subtly.",
+  "recommendations": [
+    {
+      "name": "Fragrance name",
+      "house": "Brand/house name",
+      "reason": "One sentence explaining exactly why this suits them based on their profile"
+    },
+    {
+      "name": "Fragrance name",
+      "house": "Brand/house name",
+      "reason": "One sentence explaining exactly why this suits them based on their profile"
+    },
+    {
+      "name": "Fragrance name",
+      "house": "Brand/house name",
+      "reason": "One sentence explaining exactly why this suits them based on their profile"
+    }
+  ],
+  "wearTip": "One specific, practical tip on how they should wear their signature scent based on their lifestyle and occasion"
+}`;
+
+  try {
+    const response = await fetch('https://speakscents-api.mrscpents.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-3-5-sonnet-20241022',
+        max_tokens: 1000,
+        system: 'You are a luxury perfume consultant. You MUST respond with ONLY a valid JSON object. No markdown, no backticks, no explanations, no text before or after the JSON. Just the raw JSON object starting with { and ending with }.',
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    if (!response.ok) {
+      let msg = 'API request failed';
+      try { const e = await response.json(); msg = (e && e.error && e.error.message) || msg; } catch (_) {}
+      throw new Error(msg);
+    }
+    const data = await response.json();
+    if (!data.content || !data.content.length) throw new Error('Empty response from API');
+    const text = data.content.map(b => b.text || '').join('');
+
+    let profile;
+    try {
+      let clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
+      const m = clean.match(/\{[\s\S]*\}/);
+      if (m) clean = m[0];
+      profile = JSON.parse(clean);
+    } catch (_) {
+      throw new Error('We couldn\'t read your profile. Please try again.');
+    }
+    if (!profile.scentName || !Array.isArray(profile.recommendations) || !profile.recommendations.length) {
+      throw new Error('Your profile came back incomplete. Please try again.');
+    }
+    try { localStorage.setItem('speakScentsLastProfile', JSON.stringify(profile)); } catch (_) {}
+    setTimeout(() => { renderResult(profile); showScreen('screen-result'); }, 400);
+  } catch (err) {
+    console.error('Profile generation error:', err);
+    showScreen('screen-quiz');
+    currentQ = QUESTIONS.length - 1;
+    renderQuestion();
+    showError('Something went wrong: ' + (err.message || 'please try again.'));
+  }
+}
+
+// ---------- Result ----------
+function renderResult(profile) {
+  window.currentProfile = profile;
+  const recs = profile.recommendations.slice(0, 3).map((r, i) => {
+    const meta = [];
+    if (r.rating) meta.push('★ ' + r.rating);
+    if (r.longevity) meta.push(r.longevity);
+    if (r.sillage) meta.push(r.sillage);
+    (Array.isArray(r.accords) ? r.accords : []).forEach(a => meta.push(a));
+    const query = (r.house || '') + ' ' + (r.name || '');
+    return '<article class="rec">' +
+      '<div class="top"><span class="house">' + esc(r.house) + '</span><span class="num">0' + (i + 1) + '</span></div>' +
+      '<div class="nm">' + esc(r.name) + '</div>' +
+      '<p class="why">' + esc(r.reason) + '</p>' +
+      (meta.length ? '<div class="meta">' + meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' : '') +
+      '<div class="buy"><a class="btn accent" href="' + esc(escentualSearchLink(query)) + '" target="_blank" rel="sponsored noopener">Check price at Escentual</a></div>' +
+      '</article>';
+  }).join('');
+
+  const shops = SHOPS.map(s =>
+    '<a class="shop" href="' + esc(s.url) + '" target="_blank" rel="' + (s.affiliate ? 'sponsored ' : '') + 'noopener">' +
+    esc(s.name) + '<small>Shop →</small></a>').join('');
+
+  document.getElementById('result').innerHTML =
+    '<section class="identity">' +
+      '<div class="tag">Your scent identity</div>' +
+      '<div class="name">' + esc(profile.scentName) + '</div>' +
+      (profile.archetype ? '<div class="arch">' + esc(profile.archetype) + '</div>' : '') +
+      (profile.identity ? '<p>' + esc(profile.identity) + '</p>' : '') +
+      '<div class="row"><button class="btn accent" id="share-btn">Share my scent card</button></div>' +
+    '</section>' +
+
+    '<div class="sec-label">Your three matches</div>' +
+    '<div class="recs">' + recs + '</div>' +
+    '<p class="disclose">Matches are chosen from your answers before any shop links are added. Some links are affiliate links, so we may earn a small commission at no cost to you.</p>' +
+
+    '<div class="sec-label">Before you buy</div>' +
+    (profile.wearTip ? '<div class="tip"><h3>How to wear it</h3><p>' + esc(profile.wearTip) + '</p></div>' : '') +
+    '<div class="tip"><h3>Test first</h3><p>Try it on skin at a counter, or get a sample or decant before committing to a full bottle. Fragrance changes on everyone.</p></div>' +
+
+    '<div class="sec-label">Compare prices at trusted UK shops</div>' +
+    '<div class="shops">' + shops + '</div>' +
+
+    '<div class="sec-label">Keep your profile</div>' +
+    '<div class="card" id="email-card">' +
+      '<h3>Send it to your inbox</h3>' +
+      '<p>We\'ll email you a copy of your profile plus our favourite places to buy samples. Optional, and no spam.</p>' +
+      '<label class="sr" for="gate-email">Email</label>' +
+      '<input class="field" type="email" id="gate-email" placeholder="your@email.com" autocomplete="email">' +
+      '<label class="sr" for="gate-instagram">Instagram handle (optional)</label>' +
+      '<input class="field" type="text" id="gate-instagram" placeholder="@yourinstagram (optional)" autocomplete="off">' +
+      '<button class="btn block" id="send-btn">Email my profile</button>' +
+      '<p class="fine">We\'ll never share or sell your details. See our <a href="/privacy.html">Privacy Policy</a>.</p>' +
+    '</div>' +
+
+    '<div class="end-actions">' +
+      '<button class="btn ghost block" id="share-btn-2">Share my scent card</button>' +
+      '<button class="btn ghost block" id="retake-btn">Take the quiz again</button>' +
+    '</div>';
+
+  document.getElementById('share-btn').addEventListener('click', shareCard);
+  document.getElementById('share-btn-2').addEventListener('click', shareCard);
+  document.getElementById('retake-btn').addEventListener('click', startQuiz);
+  document.getElementById('send-btn').addEventListener('click', sendOptionalProfile);
+}
+
+// ---------- Shareable Story card (1080 × 1920) ----------
+function wrapText(ctx, text, maxWidth) {
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+async function buildCard(profile) {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1920;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#F3ECE2');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const r = x.createRadialGradient(W - 120, 260, 10, W - 120, 260, 520);
+  r.addColorStop(0, 'rgba(217,192,138,0.55)'); r.addColorStop(1, 'rgba(217,192,138,0)');
+  x.fillStyle = r; x.fillRect(0, 0, W, H);
+
+  x.textAlign = 'center';
+  x.fillStyle = '#6B635A';
+  x.font = '600 34px Inter, sans-serif';
+  x.fillText('MY SCENT IDENTITY', W / 2, 360);
+
+  x.fillStyle = '#1F1B16';
+  x.font = '500 150px "Cormorant Garamond", Georgia, serif';
+  const nameLines = wrapText(x, profile.scentName, W - 160);
+  let y = 560;
+  nameLines.slice(0, 2).forEach(l => { x.fillText(l, W / 2, y); y += 150; });
+
+  if (profile.archetype) {
+    x.fillStyle = '#8A6A2F';
+    x.font = 'italic 500 64px "Cormorant Garamond", Georgia, serif';
+    x.fillText(profile.archetype, W / 2, y + 10);
+    y += 110;
+  }
+
+  x.strokeStyle = '#D9C08A'; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(W / 2 - 80, y + 20); x.lineTo(W / 2 + 80, y + 20); x.stroke();
+  y += 120;
+
+  x.fillStyle = '#6B635A';
+  x.font = '600 30px Inter, sans-serif';
+  x.fillText('MY MATCHES', W / 2, y);
+  y += 70;
+  profile.recommendations.slice(0, 3).forEach((rec, i) => {
+    x.fillStyle = 'rgba(255,255,255,0.85)';
+    const bx = 110, bw = W - 220, bh = 170;
+    x.beginPath(); x.roundRect ? x.roundRect(bx, y, bw, bh, 28) : x.rect(bx, y, bw, bh); x.fill();
+    x.strokeStyle = '#E8E1D6'; x.lineWidth = 2; x.stroke();
+    x.fillStyle = '#6B635A'; x.font = '600 28px Inter, sans-serif';
+    x.fillText(String(rec.house || '').toUpperCase(), W / 2, y + 62);
+    x.fillStyle = '#1F1B16'; x.font = '500 58px "Cormorant Garamond", Georgia, serif';
+    const nm = wrapText(x, rec.name, bw - 60)[0] || '';
+    x.fillText(nm, W / 2, y + 130);
+    y += bh + 28;
+  });
+
+  x.fillStyle = '#1F1B16';
+  x.font = '600 40px "Cormorant Garamond", Georgia, serif';
+  x.fillText('Find yours free at speakscents.co.uk', W / 2, H - 200);
+  x.fillStyle = '#8A6A2F';
+  x.font = '500 32px Inter, sans-serif';
+  x.fillText('@speakscents', W / 2, H - 140);
+
+  return new Promise(res => c.toBlob(b => res(b), 'image/png'));
+}
+
+async function shareCard() {
+  const p = window.currentProfile;
+  if (!p) return;
+  const text = 'My scent identity is "' + p.scentName + '"' + (p.archetype ? ' · ' + p.archetype : '') + '. Find yours free at speakscents.co.uk';
+  try {
+    const blob = await buildCard(p);
+    const file = blob && new File([blob], 'my-scent-identity.png', { type: 'image/png' });
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], text: text, title: 'My SpeakScents identity' });
+      return;
+    }
+    if (blob) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-scent-identity.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showError('Your scent card has been saved. Add it to your story!');
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // user closed the share sheet
+  }
+  if (navigator.share) navigator.share({ title: 'My SpeakScents identity', text: text, url: 'https://speakscents.co.uk' }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showError('Copied. Paste it anywhere to share.'));
+}
+
+// ---------- Optional email (EmailJS, same templates as before) ----------
+function sendOptionalProfile() {
+  const email = document.getElementById('gate-email').value.trim();
+  const instagram = document.getElementById('gate-instagram').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
+  const profile = window.currentProfile;
+  if (!profile || !window.emailjs) { showError('Email is unavailable right now. Please try again later.'); return; }
+  try {
+    localStorage.setItem('speakScentsEmail', email);
+    localStorage.setItem('speakScentsInstagram', instagram);
+  } catch (_) {}
+  const list = (profile.recommendations || []).map((r, i) => '0' + (i + 1) + '. ' + r.name + ' by ' + r.house + ' — ' + r.reason);
+  // Notification to SpeakScents
+  emailjs.send('service_o2zo11j', 'template_43swzmx', {
+    customer_name: 'Not provided', customer_email: email, customer_instagram: instagram || 'Not provided',
+    scent_name: profile.scentName || '', archetype: profile.archetype || '', identity: profile.identity || '',
+    recommendations: list.join('\n'), wear_tip: profile.wearTip || ''
+  }).catch(err => console.error('Notification email failed:', err));
+  // Copy to the customer
+  emailjs.send('service_o2zo11j', 'cust_profile', {
+    customer_email: email, scent_name: profile.scentName || '', archetype: profile.archetype || '',
+    identity: profile.identity || '', recommendations: list.join('\n\n'), wear_tip: profile.wearTip || ''
+  }).catch(err => console.error('Customer email failed:', err));
+
+  const btn = document.getElementById('send-btn');
+  btn.textContent = 'Sent. Check your inbox';
+  btn.disabled = true;
+  document.getElementById('gate-email').disabled = true;
+  document.getElementById('gate-instagram').disabled = true;
+}
+
+// ---------- Wiring ----------
+document.getElementById('start-btn').addEventListener('click', startQuiz);
+document.getElementById('start-btn-2').addEventListener('click', startQuiz);
+document.getElementById('nav-quiz').addEventListener('click', e => { e.preventDefault(); startQuiz(); });
+document.getElementById('back-btn').addEventListener('click', prevQuestion);
+
+// Cookie notice
+try {
+  if (!localStorage.getItem('speakScentsCookieConsent')) {
+    setTimeout(() => { document.getElementById('cookie').style.display = 'block'; }, 1200);
+  }
+} catch (_) {}
+document.getElementById('cookie-ok').addEventListener('click', () => {
+  try { localStorage.setItem('speakScentsCookieConsent', 'true'); } catch (_) {}
+  document.getElementById('cookie').style.display = 'none';
+});
+
+// Preview helper: open new.html?demo=1 to see the results page with sample data.
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  renderResult({
+    scentName: 'Dark Silk', archetype: 'The Quiet Sensualist',
+    identity: 'You are drawn to scents that reveal themselves slowly, warm and close rather than loud. Your fragrance should feel like a secret only the people nearest to you get to share.',
+    recommendations: [
+      { name: 'Sauvage Elixir', house: 'Dior', reason: 'Spiced and ambery with real depth, made for your evenings out.' },
+      { name: 'By the Fireplace', house: 'Maison Margiela', reason: 'Matches your wood-fire memory: smoky chestnut and soft vanilla.' },
+      { name: 'Khamrah', house: 'Lattafa', reason: 'Rich date, cinnamon and praline that punches well above its price.' }
+    ],
+    wearTip: 'Spray once on the chest under clothing so it warms with you through the evening.'
+  });
+  showScreen('screen-result');
+}
+</script>
+</body>
+</html>
