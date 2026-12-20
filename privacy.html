@@ -1,242 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — SpeakScents</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Privacy Policy · SpeakScents</title>
+<meta name="description" content="How SpeakScents handles your data: what we collect, why, who helps us run the site, and your rights under UK GDPR.">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { background: #080808; }
+:root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --ink: #1F1B16;
+    --muted: #6B635A;
+    --line: #E8E1D6;
+    --accent: #8A6A2F;
+    --accent-ink: #FFFFFF;
+    --gold-soft: #D9C08A;
+    --blush: #F3ECE2;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(31,27,22,.04), 0 8px 24px rgba(31,27,22,.06);
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: #080808;
-    color: #f5f0e8;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
-  .app {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 0 24px 64px;
+  a { color: var(--accent); }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; border-radius: 8px; }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 600px; margin: 0 auto; }
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250,247,242,.88);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .header {
-    padding: 48px 0 32px;
-    text-align: center;
-    border-bottom: 1px solid rgba(201,168,76,0.2);
-    margin-bottom: 40px;
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .wordmark { font-family: var(--sans); font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--accent); }
+  nav.top { display: flex; gap: 22px; align-items: center; }
+  nav.top a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav.top a.handle { color: var(--muted); font-weight: 400; }
+  @media (max-width: 420px) { nav.top a.handle { display: none; } }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 28px; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
   }
-  .logo-mark {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 11px;
-    letter-spacing: 0.4em;
-    color: #c9a84c;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    font-weight: 300;
-    font-style: italic;
-    color: #faf8f4;
-    line-height: 1;
-    margin-bottom: 8px;
-    text-decoration: none;
-    display: block;
-  }
-  .tagline {
-    font-size: 10px;
-    letter-spacing: 0.35em;
-    color: #888880;
-    text-transform: uppercase;
-  }
-  .page-label {
-    font-size: 10px;
-    letter-spacing: 0.35em;
-    color: #c9a84c;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 34px;
-    font-weight: 300;
-    font-style: italic;
-    color: #faf8f4;
-    margin-bottom: 8px;
-    line-height: 1.2;
-  }
-  .last-updated {
-    font-size: 11px;
-    color: #888880;
-    letter-spacing: 0.1em;
-    margin-bottom: 40px;
-  }
-  h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 400;
-    color: #faf8f4;
-    margin: 36px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-  }
-  p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: rgba(245,240,232,0.75);
-    margin-bottom: 16px;
-  }
-  ul {
-    margin: 0 0 16px 0;
-    padding-left: 20px;
-  }
-  li {
-    font-size: 13px;
-    line-height: 1.9;
-    color: rgba(245,240,232,0.75);
-    margin-bottom: 6px;
-  }
-  a { color: #c9a84c; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .highlight {
-    background: rgba(201,168,76,0.06);
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 16px 20px;
-    margin: 20px 0;
-    font-size: 12px;
-    line-height: 1.8;
-    color: rgba(245,240,232,0.8);
-  }
-  .footer {
-    text-align: center;
-    padding: 32px 0 0;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: rgba(136,136,128,0.4);
-    text-transform: uppercase;
-    border-top: 1px solid rgba(255,255,255,0.04);
-    margin-top: 48px;
-  }
-  nav {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    margin-bottom: 48px;
-  }
-  nav a {
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #888880;
-    transition: color 0.25s ease;
-  }
-  nav a:hover { color: #c9a84c; }
+  .btn:hover { background: #000; }
+  .btn:active { transform: scale(.98); }
+  .btn.block { width: 100%; }
+  .btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.accent:hover { background: #75592A; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .btn[disabled] { opacity: .35; cursor: not-allowed; }
+  .link-btn { background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; padding: 10px 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer.site a { color: var(--muted); }
+  .cookie { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); font-size: 14px; color: var(--muted); }
+  .cookie .btn { min-height: 44px; margin-top: 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  nav.top a[aria-current="page"] { color: var(--accent); }
+  .page-hero { padding: 48px 0 24px; }
+  @media (min-width: 900px) { .page-hero { padding: 72px 0 32px; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-soft); }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 8vw, 60px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 14px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 5.5vw, 36px); line-height: 1.12; margin-bottom: 14px; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 36em; }
+
+  .policy { padding: 8px 0 56px; }
+  .policy section { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 14px; }
+  .policy h2 { font-size: 26px; margin-bottom: 10px; }
+  .policy p, .policy li { color: var(--muted); }
+  .policy p + p, .policy ul + p { margin-top: 12px; }
+  .policy ul { padding-left: 20px; display: grid; gap: 8px; margin-top: 6px; }
+  .policy strong { color: var(--ink); }
+  .updated { font-size: 14px; color: var(--muted); margin-top: 8px; }
 </style>
 </head>
 <body>
-<div class="app">
-
-  <div class="header">
-    <div class="logo-mark">Est. 2025</div>
-    <a href="/" class="logo">SpeakScents</a>
-    <div class="tagline">Discover Your Signature Fragrance</div>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Speak<span>Scents</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="/">Scent quiz</a>
+      <a href="/shop.html">Shop</a>
+      <a class="handle" href="https://www.instagram.com/speakscents" target="_blank" rel="noopener">@speakscents</a>
+    </nav>
   </div>
-
-  <nav>
-    <a href="/">Profile</a>
-    <a href="/shop.html">Shop</a>
-    <a href="/privacy.html">Privacy</a>
-  </nav>
-
-  <div class="page-label">Legal</div>
-  <h1>Privacy Policy</h1>
-  <p class="last-updated">Last updated: April 2025</p>
-
-  <div class="highlight">
-    We believe in complete transparency. This policy explains exactly what data we collect, why we collect it, and how we protect it. We will never sell your personal data.
+</header>
+<main>
+  <div class="wrap narrow">
+    <div class="page-hero">
+      <div class="eyebrow"><span class="dot"></span>Legal</div>
+      <h1>Privacy <em>policy</em></h1>
+      <p class="lede">What we collect, why we collect it and how we protect it, in plain English. We never sell your personal data.</p>
+      <p class="updated">Last updated: 20 December 2026</p>
+    </div>
+    <div class="policy">
+      <section>
+        <h2>Who we are</h2>
+        <p>SpeakScents is a fragrance discovery website run by Spencer, trading as SpeakScents, based in the United Kingdom, at speakscents.co.uk.</p>
+        <p>For any privacy question or request, email <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a>.</p>
+      </section>
+      <section>
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Your quiz answers</strong>, such as the fragrances you wear, the scents you like and your budget. We use them to create your scent profile. We do not store them on any server.</li>
+          <li><strong>Your email address</strong>, only if you choose to have your profile emailed to you.</li>
+          <li><strong>Your Instagram handle</strong>, only if you choose to give it alongside your email.</li>
+          <li><strong>Basic technical data</strong>, such as your IP address and browser type, which our hosting and font providers receive when your browser loads the site.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How we use it</h2>
+        <ul>
+          <li>To create your scent profile and three fragrance matches.</li>
+          <li>To email you a copy of your profile, if you ask us to.</li>
+          <li>To understand interest in the service and improve it.</li>
+        </ul>
+        <p>We do not use your details for marketing unless you have clearly agreed to it, and we never sell your personal data.</p>
+      </section>
+      <section>
+        <h2>Legal basis (UK GDPR)</h2>
+        <ul>
+          <li><strong>Legitimate interests:</strong> to create the profile you asked for and to run and improve the site.</li>
+          <li><strong>Consent:</strong> to email you your profile and to store your email address and Instagram handle. You can withdraw consent at any time by emailing us.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Who helps us run the site</h2>
+        <ul>
+          <li><strong>Anthropic</strong> (Claude AI) creates your profile from your quiz answers. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic privacy policy</a></li>
+          <li><strong>Fragella</strong> provides fragrance details such as notes, accords and ratings. Only fragrance names are shared, never your personal details.</li>
+          <li><strong>Cloudflare</strong> runs the secure connection between this site and the AI service.</li>
+          <li><strong>EmailJS</strong> sends your profile by email when you request it, so it processes your email address and profile.</li>
+          <li><strong>GitHub Pages</strong> hosts this website.</li>
+          <li><strong>Google Fonts</strong> and <strong>jsDelivr</strong> deliver the fonts and an email script the site uses, so they receive your IP address.</li>
+          <li><strong>Awin</strong> and the retailers we link to: if you click a shop link, Awin may set its own cookies to track the visit so the retailer knows we referred you. Their own privacy policies apply once you leave our site.</li>
+        </ul>
+        <p>Some of these providers are based outside the UK, for example in the United States. Where your data is transferred abroad, we rely on the safeguards these providers offer under UK data protection law.</p>
+      </section>
+      <section>
+        <h2>Cookies and local storage</h2>
+        <p>SpeakScents does not use advertising cookies or tracking pixels. We use your browser&#39;s local storage, on your device only, to remember that you have seen our cookie notice, your most recent profile, and your email and Instagram handle if you entered them.</p>
+        <p>You can clear this at any time in your browser settings. Clicking an affiliate shop link may set cookies from Awin or the retailer, as explained above.</p>
+      </section>
+      <section>
+        <h2>How long we keep it</h2>
+        <ul>
+          <li><strong>Quiz answers:</strong> not stored by us after your profile is created.</li>
+          <li><strong>Email address and Instagram handle:</strong> kept until you ask us to delete them, or for up to 2 years.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>Under UK GDPR you can ask to see, correct or delete the data we hold about you, to restrict or object to how we use it, and to receive it in a portable format.</p>
+        <p>Email <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a> to use any of these rights. We will reply within one month.</p>
+      </section>
+      <section>
+        <h2>Keeping your data safe</h2>
+        <ul>
+          <li>Every page uses HTTPS encryption.</li>
+          <li>Our AI service keys are stored securely with Cloudflare, never in the website code.</li>
+          <li>We do not run a customer database.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Affiliate links</h2>
+        <p>Some shop links are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. Your matches are chosen from your answers before any shop links are added, and commissions never change what we recommend.</p>
+      </section>
+      <section>
+        <h2>Children</h2>
+        <p>SpeakScents is not intended for anyone under 16, and we do not knowingly collect data from children.</p>
+      </section>
+      <section>
+        <h2>Contact and complaints</h2>
+        <p>Email <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a> with any concern. If you are not happy with our response, you can contact the Information Commissioner&#39;s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+      </section>
+    </div>
   </div>
-
-  <h2>Who We Are</h2>
-  <p>SpeakScents is an AI-powered fragrance discovery service operated by Spencer, trading as SpeakScents, based in the United Kingdom. Our website is at speakscents.co.uk.</p>
-  <p>For privacy questions: <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a></p>
-
-  <h2>What Data We Collect</h2>
-  <ul>
-    <li><strong>Email address</strong> — provided before purchasing your Scent Profile</li>
-    <li><strong>First name</strong> — provided before purchasing your Scent Profile</li>
-    <li><strong>Quiz answers</strong> — your responses to our fragrance profile questions</li>
-    <li><strong>Payment information</strong> — processed securely by Stripe. We never see or store card details</li>
-    <li><strong>Usage data</strong> — basic session data stored locally on your device only</li>
-  </ul>
-
-  <h2>How We Use Your Data</h2>
-  <ul>
-    <li>To generate and deliver your personalised Scent Profile PDF</li>
-    <li>To process your payment via Stripe</li>
-    <li>To send you your purchased profile by email</li>
-    <li>To improve our recommendation service</li>
-    <li>To comply with legal obligations</li>
-  </ul>
-  <p>We will never use your data for unsolicited marketing without your explicit consent.</p>
-
-  <h2>Legal Basis For Processing (UK GDPR)</h2>
-  <ul>
-    <li><strong>Contract performance</strong> — to deliver the service you paid for</li>
-    <li><strong>Legitimate interests</strong> — to improve our service and prevent fraud</li>
-    <li><strong>Consent</strong> — for any optional marketing communications</li>
-  </ul>
-
-  <h2>Third Parties We Share Data With</h2>
-  <ul>
-    <li><strong>Stripe</strong> — payment processing. PCI DSS Level 1 compliant. <a href="https://stripe.com/gb/privacy" target="_blank">Stripe Privacy Policy →</a></li>
-    <li><strong>Anthropic</strong> — AI processing of quiz answers. Data processed but not stored. <a href="https://www.anthropic.com/privacy" target="_blank">Anthropic Privacy Policy →</a></li>
-    <li><strong>Fragella</strong> — fragrance database queries. Only scent accord data shared, not personal information.</li>
-    <li><strong>Cloudflare</strong> — secure API routing. No personal data stored.</li>
-  </ul>
-  <p>We do not sell, rent or trade your personal data with any third party.</p>
-
-  <h2>Cookies & Local Storage</h2>
-  <p>SpeakScents uses browser localStorage to remember your profile unlock status and free read count. This data is stored only on your device and never transmitted to our servers. We do not use advertising cookies or tracking pixels.</p>
-
-  <h2>Data Retention</h2>
-  <ul>
-    <li><strong>Email and name</strong> — retained until you request deletion or up to 2 years</li>
-    <li><strong>Payment records</strong> — 7 years as required by UK tax law (held by Stripe)</li>
-    <li><strong>Quiz answers</strong> — not permanently stored after profile generation</li>
-  </ul>
-
-  <h2>Your Rights Under UK GDPR</h2>
-  <ul>
-    <li><strong>Access</strong> — request a copy of data we hold about you</li>
-    <li><strong>Rectification</strong> — request correction of inaccurate data</li>
-    <li><strong>Erasure</strong> — request deletion of your data</li>
-    <li><strong>Restriction</strong> — request we limit how we use your data</li>
-    <li><strong>Portability</strong> — request your data in a portable format</li>
-    <li><strong>Object</strong> — object to processing based on legitimate interests</li>
-  </ul>
-  <p>Email <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a> to exercise any right. We respond within 30 days.</p>
-
-  <h2>Data Security</h2>
-  <ul>
-    <li>HTTPS encryption on all pages</li>
-    <li>API keys stored securely in Cloudflare — never in our code</li>
-    <li>Payments handled entirely by Stripe</li>
-    <li>No central database storing customer personal data</li>
-  </ul>
-
-  <h2>Affiliate Links</h2>
-  <p>Our shop page contains affiliate links. If you purchase through them we may earn a small commission at no extra cost to you. This never influences our profile recommendations.</p>
-
-  <h2>Children's Privacy</h2>
-  <p>SpeakScents is not intended for children under 16. We do not knowingly collect data from children.</p>
-
-  <h2>Contact & Complaints</h2>
-  <p>Contact us at <a href="mailto:hello@speakscents.co.uk">hello@speakscents.co.uk</a>. If unsatisfied, you may contact the <strong>Information Commissioner's Office</strong> at <a href="https://ico.org.uk" target="_blank">ico.org.uk</a> or 0303 123 1113.</p>
-
-  <div class="footer">SpeakScents &nbsp;·&nbsp; Powered by AI</div>
-
-</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© SpeakScents · Honest fragrance, no hype</span>
+    <nav aria-label="Footer">
+      <a href="/shop.html">Shop</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://www.instagram.com/speakscents" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.com/@speakscents" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.tiktok.com/@speakscents" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
