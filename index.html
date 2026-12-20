@@ -865,6 +865,20 @@
 
 
 <script>
+// Affiliate links (Awin). Publisher 2881057. Escentual advertiser 2991.
+const AWIN_PUBLISHER = '2881057';
+const AWIN_ESCENTUAL = '2991';
+function awinLink(advertiserId, destination, clickref) {
+  return 'https://www.awin1.com/cread.php?awinmid=' + advertiserId +
+    '&awinaffid=' + AWIN_PUBLISHER +
+    (clickref ? '&clickref=' + encodeURIComponent(clickref) : '') +
+    '&ued=' + encodeURIComponent(destination);
+}
+function escentualSearchLink(query) {
+  const q = encodeURIComponent(String(query || '').trim()).replace(/%20/g, '+');
+  return awinLink(AWIN_ESCENTUAL, 'https://www.escentual.com/search?q=' + q, 'profile-rec');
+}
+
 const QUESTIONS = [
   {
     id: 'lifestyle',
@@ -1205,6 +1219,7 @@ function renderResult(profile) {
       ${r.accords && r.accords.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;">
         ${r.accords.map(a => `<span style="font-size:9px;letter-spacing:0.1em;color:var(--gold);border:1px solid var(--border);padding:3px 8px;text-transform:uppercase;">${a}</span>`).join('')}
       </div>` : ''}
+      <a href="${escentualSearchLink((r.house || '') + ' ' + (r.name || ''))}" target="_blank" rel="sponsored noopener" style="display:inline-block;margin-top:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#c9a84c;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.35);padding-bottom:2px;">Check price at Escentual →</a>
     </div>`).join('') : '';
 
   const isPaidCheck = localStorage.getItem('speakScentsUnlocked') === 'true';
@@ -1257,7 +1272,7 @@ function renderResult(profile) {
           <span style="font-size:12px;color:#f5f0e8;letter-spacing:0.05em;">Notino</span>
           <span style="font-size:10px;color:#c9a84c;letter-spacing:0.1em;">SHOP →</span>
         </a>
-        <a href="https://www.escentual.com" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);text-decoration:none;transition:border-color 0.25s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+        <a href="${awinLink(AWIN_ESCENTUAL, 'https://www.escentual.com', 'profile-shopbox')}" target="_blank" rel="sponsored noopener" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);text-decoration:none;transition:border-color 0.25s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
           <span style="font-size:12px;color:#f5f0e8;letter-spacing:0.05em;">Escentual</span>
           <span style="font-size:10px;color:#c9a84c;letter-spacing:0.1em;">SHOP →</span>
         </a>
