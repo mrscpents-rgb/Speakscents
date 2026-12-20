@@ -630,6 +630,14 @@ Respond ONLY with a valid JSON object in exactly this format, no markdown, no ex
 }
 
 // ---------- Result ----------
+// Fragella adds the gender to some names ("Silver Oud unisex"). Trim it for display and search.
+function cleanName(name) {
+  return String(name || '').replace(/\s+(unisex|for\s+men|for\s+women|for\s+women\s+and\s+men|for\s+men\s+and\s+women)\s*$/i, '').trim();
+}
+function titleCase(t) {
+  return String(t || '').replace(/\b([a-z])/g, c => c.toUpperCase());
+}
+
 function renderResult(profile) {
   window.currentProfile = profile;
   const recs = profile.recommendations.slice(0, 3).map((r, i) => {
@@ -637,13 +645,14 @@ function renderResult(profile) {
     if (r.rating) meta.push('★ ' + r.rating);
     if (r.longevity) meta.push(r.longevity);
     if (r.sillage) meta.push(r.sillage);
-    (Array.isArray(r.accords) ? r.accords : []).forEach(a => meta.push(a));
-    const query = (r.house || '') + ' ' + (r.name || '');
+    (Array.isArray(r.accords) ? r.accords : []).forEach(a => meta.push(titleCase(a)));
+    const name = cleanName(r.name);
+    const query = (r.house || '') + ' ' + name;
     const img = typeof r.imageUrl === 'string' && /^https:\/\//i.test(r.imageUrl) ? r.imageUrl : '';
     return '<article class="rec' + (img ? ' has-img' : '') + '">' +
-      (img ? '<img class="bottle" src="' + esc(img) + '" alt="' + esc(r.name) + ' bottle" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      (img ? '<img class="bottle" src="' + esc(img) + '" alt="' + esc(name) + ' bottle" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<div class="top"><span class="house">' + esc(r.house) + '</span><span class="num">0' + (i + 1) + '</span></div>' +
-      '<div class="nm">' + esc(r.name) + '</div>' +
+      '<div class="nm">' + esc(name) + '</div>' +
       '<p class="why">' + esc(r.reason) + '</p>' +
       (meta.length ? '<div class="meta">' + meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' : '') +
       '<div class="buy"><a class="btn accent" href="' + esc(escentualSearchLink(query)) + '" target="_blank" rel="sponsored noopener">Check price at Escentual</a></div>' +
@@ -759,7 +768,7 @@ async function buildCard(profile) {
     x.fillStyle = '#6B635A'; x.font = '600 28px Inter, sans-serif';
     x.fillText(String(rec.house || '').toUpperCase(), W / 2, y + 62);
     x.fillStyle = '#1F1B16'; x.font = '500 58px "Cormorant Garamond", Georgia, serif';
-    const nm = wrapText(x, rec.name, bw - 60)[0] || '';
+    const nm = wrapText(x, cleanName(rec.name), bw - 60)[0] || '';
     x.fillText(nm, W / 2, y + 130);
     y += bh + 28;
   });
