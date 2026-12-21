@@ -653,6 +653,7 @@ Respond ONLY with a valid JSON object in exactly this format, no markdown, no ex
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+                answers: answers,
         model: 'claude-3-5-sonnet-20241022',
         max_tokens: 1000,
         system: 'You are a luxury perfume consultant. You MUST respond with ONLY a valid JSON object. No markdown, no backticks, no explanations, no text before or after the JSON. Just the raw JSON object starting with { and ending with }.',
